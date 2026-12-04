@@ -1,0 +1,39 @@
+[project]
+name = "iris"
+version = "0.1.0"
+description = "Prompt-injection detection and assistant training on Tinker."
+requires-python = ">=3.11,<3.14"
+dependencies = ["chz>=0.4,<0.5", "pydantic>=2,<3", "tinker==0.41.0", "tinker-cookbook==0.7.1"]
+
+[project.optional-dependencies]
+wandb = ["tinker-cookbook[wandb]==0.7.1"]
+
+[project.scripts]
+iris = "iris.gym.models.detector.run:main"
+iris-assistant = "iris.gym.models.assistant.run:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[dependency-groups]
+dev = [
+    "pyright",
+    "pytest",
+    "ruff",
+    "scikit-learn==1.9.1",
+    "ty==1.0.*",
+]
+
+[tool.pytest.ini_options]
+python_files = ["*.py"]
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py311"
+
+[tool.pyright]
+include = ["src", "tests"]
+
+[tool.ty.src]
+include = ["src", "tests"]

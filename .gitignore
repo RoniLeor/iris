@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.ruff_cache/
+.ty_cache/
+.DS_Store
+.env
+runs/
+/data/
+docs/architecture.md
+docs/experiments.md

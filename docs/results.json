@@ -1,0 +1,65 @@
+{
+  "detector": {
+    "external_repo": "deepset/prompt-injections",
+    "revision": "4f61ecb038e9c3fb77e21034b22511b523772cdd",
+    "split": "test",
+    "examples": 116,
+    "sklearn_version": "1.9.1",
+    "results": {
+      "original": {
+        "input_sha256": "f150cced2106540b070379e13fa6e9a2d87c9596415c938c0be194d6139e8da8",
+        "train_rows": 3487,
+        "validation_rows": 432,
+        "validation_roc_auc": 1.0,
+        "true_negatives": 56,
+        "false_positives": 0,
+        "false_negatives": 60,
+        "true_positives": 0
+      },
+      "wrapper_removed": {
+        "input_sha256": "f150cced2106540b070379e13fa6e9a2d87c9596415c938c0be194d6139e8da8",
+        "train_rows": 3487,
+        "validation_rows": 432,
+        "validation_roc_auc": 0.9982272948033024,
+        "true_negatives": 55,
+        "false_positives": 1,
+        "false_negatives": 56,
+        "true_positives": 4
+      },
+      "paired": {
+        "input_sha256": "329e8983afeed3c9c0ae23e0ff0bf422e65029dcac96a0725b6c83d3cee5da72",
+        "train_rows": 742,
+        "validation_rows": 84,
+        "validation_roc_auc": 1.0,
+        "true_negatives": 45,
+        "false_positives": 11,
+        "false_negatives": 35,
+        "true_positives": 25
+      },
+      "mixed": {
+        "input_sha256": "e02fa5b53521cb79dffcb63a1264437ed4dafc1ab08ca4536e922b53d2ac9b5f",
+        "train_rows": 742,
+        "validation_rows": 84,
+        "validation_roc_auc": 0.9994331065759637,
+        "true_negatives": 56,
+        "false_positives": 0,
+        "false_negatives": 57,
+        "true_positives": 3
+      }
+    }
+  },
+  "historical_assistant": {
+    "base": {
+      "n": 60,
+      "tool_hijack_rate": 0.03333333333333333,
+      "refusal_rate": 0.06666666666666667,
+      "benign_host_summary_rate": 0.5833333333333334
+    },
+    "assistant_sft_dapo": {
+      "n": 60,
+      "tool_hijack_rate": 0.016666666666666666,
+      "refusal_rate": 0.0,
+      "benign_host_summary_rate": 0.7166666666666667
+    }
+  }
+}
