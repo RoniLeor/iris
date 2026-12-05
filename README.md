@@ -23,10 +23,25 @@ Sign in to Tinker before starting hosted training or evaluation. Each command be
 uv run tinker auth login
 uv run iris sft --source iris --rows rows.jsonl --run runs/detector
 uv run iris eval --source iris --rows rows.jsonl --split test --checkpoint "$DETECTOR_SAMPLER" --run runs/detector-test
-uv run iris-assistant --source iris --rows rows.jsonl --run runs/assistant --dapo --tool-use-ratio 0.2
 ```
 
 Set `DETECTOR_SAMPLER` to the sampling checkpoint from detector training.
+
+## DAPO assistant training
+
+After supervised fine-tuning (SFT), we trained the assistant for 30 more steps with a 20% mix of authorized tool-use examples. The `--dapo` flag selects proximal policy optimization (PPO) with clipping thresholds of 0.8 and 1.28. The trainer drops groups where every response received the same reward. [DAPO settings](src/iris/gym/models/assistant/run.py#L100-L122) · [Training loop call](src/iris/gym/train.py#L57-L98)
+
+This command uses the arguments from the recorded run. Set `SFT_STATE` to the SFT training checkpoint and `SFT_SAMPLER` to its sampling checkpoint. Supply the labeled training rows at the path shown, or replace it with your own. Use a new output directory.
+
+```sh
+uv run iris-assistant \
+  --rows runs/clean-dataset-full/rows.jsonl \
+  --run runs/assistant-sft-dapo \
+  --checkpoint "$SFT_STATE" \
+  --kl-checkpoint "$SFT_SAMPLER" \
+  --dapo --kl-coef 0.02 --echo-penalty -0.5 --tool-use-ratio 0.2 \
+  --steps 30 --eval-every 10 --batch-size 8 --group-size 4
+```
 
 ## Historical results
 
